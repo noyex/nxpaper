@@ -150,7 +150,7 @@ struct Footer: View {
     @ObservedObject var store: Store
 
     private var status: String {
-        !store.enabled ? "Tapety wyłączone" : store.paused ? "Animacja wstrzymana" : "Animacja włączona"
+        !store.enabled ? "Wallpapers off" : store.paused ? "Paused" : "Playing"
     }
 
     var body: some View {
@@ -162,22 +162,22 @@ struct Footer: View {
                 .padding(.leading, 10)
             Spacer(minLength: 0)
             RoundButton(systemName: store.paused ? "play.fill" : "pause.fill",
-                        label: store.paused ? "Wznów animację" : "Wstrzymaj animację") {
+                        label: store.paused ? "Resume" : "Pause") {
                 withAnimation(.easeOut(duration: 0.15)) { store.paused.toggle() }
             }
             .disabled(!store.enabled)
             .opacity(store.enabled ? 1 : 0.35)
             RoundButton(systemName: "power",
-                        label: store.enabled ? "Wyłącz tapety" : "Włącz tapety",
+                        label: store.enabled ? "Turn wallpapers off" : "Turn wallpapers on",
                         active: store.enabled) {
                 withAnimation(.easeOut(duration: 0.15)) { store.enabled.toggle() }
             }
             Menu {
-                Toggle("Uruchamiaj przy logowaniu", isOn: Binding(
+                Toggle("Launch at login", isOn: Binding(
                     get: { store.launchAtLogin },
                     set: { _ in store.toggleLaunchAtLogin() }))
                 Divider()
-                Button("Zakończ nxpaper") { NSApp.terminate(nil) }
+                Button("Quit nxpaper") { NSApp.terminate(nil) }
             } label: {
                 Image(systemName: "gearshape.fill")
                     .font(.system(size: 13, weight: .semibold))
@@ -190,7 +190,7 @@ struct Footer: View {
             .buttonStyle(.plain)
             .menuIndicator(.hidden)
             .fixedSize()
-            .help("Ustawienia")
+            .help("Settings")
         }
         .padding(6)
         .background {
