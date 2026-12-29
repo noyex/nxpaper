@@ -43,7 +43,7 @@ the panel down as well.
 ## Checks
 
 ```sh
-scripts/build-app.sh --universal   # arm64 + x86_64, what CI runs
+scripts/build-app.sh --universal   # arm64 + x86_64, run it before a PR
 scripts/build-app.sh --install     # run the real app
 ```
 
