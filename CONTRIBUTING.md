@@ -54,9 +54,9 @@ for example `feat: add a rain wallpaper`.
 **Every change you can see in the app needs a screenshot or a short video in the PR description.**
 If you change something that already exists, show it before and after.
 
-A check enforces this: PRs that touch `Sources/PanelView.swift`, `Sources/Panel.swift`, `Resources/wallpapers/`,
-`Resources/AppIcon.icon/` or `docs/` fail until the description has an image or video. If you only refactored
-and nothing visible changed, say so in the description and a maintainer will add the `no-ui` label.
+This applies to PRs that touch `Sources/PanelView.swift`, `Sources/Panel.swift`, `Resources/wallpapers/`,
+`Resources/AppIcon.icon/` or `docs/`. If you only refactored and nothing visible changed, say so in the
+description.
 
 ## Adding a wallpaper
 
